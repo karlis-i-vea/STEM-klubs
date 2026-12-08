@@ -51,7 +51,7 @@
             width: 100%;
             height: 100%;
             display: block;
-            background-color: #111111;
+            background-color: #ccc;
             border-radius: 0.5rem;
         }
     </style>
@@ -63,7 +63,7 @@
         <h1>Tārpiņš &#x1F41B;</h1>
 
         <section id="screen">
-            <canvas id="game"></canvas>
+            <canvas id="gameCanvas"></canvas>
         </section>
 
         <p>Izmantojiet bultiņas, lai apēstu visus ābolus!</p>
@@ -71,6 +71,54 @@
         <button>Spēlēt!</button>
     </main>
 
+
+<script>
+'use strict';
+
+// iegūstam zīmējuma objektu
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+// apstrādājam nospiestos taustiņus
+document.addEventListener('keydown', (e) => {
+
+    switch (e.code) {
+        case 'ArrowUp':
+        case 'KeyW':
+            console.log("nospiesta bultina uz augsu");
+            break;
+        case 'ArrowLeft':
+        case 'KeyA':
+            console.log("nospiesta bultina pa kreisi");
+            break;
+        case 'ArrowRight':
+        case 'KeyD':
+            console.log("nospiesta bultina pa labi");
+            break;
+        case 'ArrowDown':
+        case 'KeyS':
+            console.log("nospiesta bultina uz leju");
+            break;
+    }
+
+});
+
+
+function render() {
+console.log('renderējam');
+    // nodzēš iepriekšējo zīmējumu
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+console.log(canvas.width, canvas.height);
+    // uzzīmē taisnstūri
+    ctx.fillRect(50, 50, 64, 64);
+
+}
+
+
+// pati pirmā bilde (kadrs)
+render();
+
+</script>
 </body>
 
 </html>
